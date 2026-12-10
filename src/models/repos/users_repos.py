@@ -1,7 +1,7 @@
 from sqlalchemy import insert, select
 
 from src.models.entities.users import Users
-from src.models.settings.database_connection_handler import DBConnectionHandler, DatabaseConnectionHandler
+from src.models.settings.database_connection_handler import DBConnectionHandler
 from src.models.repos.interfaces.users_repos import UsersReposInterface
 
 class UsersRepository(UsersReposInterface):
@@ -15,8 +15,9 @@ class UsersRepository(UsersReposInterface):
            async with DBConnectionHandler() as db:
             query = (
                 select(Users)
-                .where(Users.c.name == name)
+                .where(Users.c.user_name == name)
             )
             result = await db.session.execute(query)
             rows = result.fetchall()
             users_list= [dict(row._mapping) for row in rows]
+            return users_list

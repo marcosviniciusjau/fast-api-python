@@ -1,4 +1,6 @@
-**/_pycache__
+**/__pycache__/
 .pytest_cache/
 *venv
 .venv/*
+src/main/routes/__pycache__/*
+src/main/server/__pycache__/*

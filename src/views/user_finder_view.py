@@ -2,7 +2,6 @@ from src.controllers.interfaces.user_finder import UserFinderInterface
 from .http_types.http_request import HttpRequest
 from .http_types.http_response import HttpResponse
 
-
 class UserFinderView:
     def __init__(self, controller: UserFinderInterface) -> None:
         self.__controller = controller
